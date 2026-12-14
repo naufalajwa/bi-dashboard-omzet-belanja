@@ -53,11 +53,16 @@ tab1, tab2 = st.tabs(["📈 Omzet (Juli-Desember)", "🛒 Belanja (April)"])
 with tab1:
     col1, col2 = st.columns(2)
     pilih_bulan = col1.selectbox(
-        "Pilih Bulan", ["Semua"] + sorted(data_omzet["bulan"].dropna().unique().tolist())
+        "Pilih Bulan",
+        ["Semua"] + sorted(data_omzet["bulan"].dropna().unique().tolist()),
+        key="filter_bulan_omzet"
     )
     pilih_hari = col2.selectbox(
-        "Pilih Hari", ["Semua"] + sorted(data_omzet["hari"].dropna().unique().tolist())
+        "Pilih Hari",
+        ["Semua"] + sorted(data_omzet["hari"].dropna().unique().tolist()),
+        key="filter_hari_omzet"
     )
+
     df = data_omzet.copy()
     if pilih_bulan != "Semua":
         df = df[df["bulan"] == pilih_bulan]
@@ -121,11 +126,16 @@ with tab1:
 with tab2:
     col1, col2 = st.columns(2)
     pilih_kategori = col1.selectbox(
-        "Pilih Kategori", ["Semua"] + sorted(data_belanja["kategori"].dropna().unique().tolist())
+        "Pilih Kategori",
+        ["Semua"] + sorted(data_belanja["kategori"].dropna().unique().tolist()),
+        key="filter_kategori_belanja"
     )
     pilih_hari = col2.selectbox(
-        "Pilih Hari", ["Semua"] + sorted(data_belanja["hari"].dropna().unique().tolist())
+        "Pilih Hari",
+        ["Semua"] + sorted(data_belanja["hari"].dropna().unique().tolist()),
+        key="filter_hari_belanja"
     )
+
     dfb = data_belanja.copy()
     if pilih_kategori != "Semua":
         dfb = dfb[dfb["kategori"] == pilih_kategori]
