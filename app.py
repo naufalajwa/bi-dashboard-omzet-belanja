@@ -216,8 +216,8 @@ st.markdown("""
     <div class="brand-title">KEDAI AJIB — Dashboard BI</div>
     <div class="brand-tagline">"Ayam Penyet Enak, Harga Bersahabat! Dijamin Nagih!"</div>
     <div class="brand-meta">
-        📍 Nglayang, RW.010, Demakan, Kec. Mojolaban, Kabupaten Sukoharjo &nbsp;|&nbsp;
-        📞 +62 812-4989-9338 &nbsp;|&nbsp; 📷 @kedaiajib_
+         Nglayang, RW.010, Demakan, Kec. Mojolaban, Kabupaten Sukoharjo &nbsp;|&nbsp;
+         +62 812-4989-9338 &nbsp;|&nbsp;  @kedaiajib_
     </div>
 </div>
 """, unsafe_allow_html=True)
