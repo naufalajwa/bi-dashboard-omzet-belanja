@@ -8,25 +8,41 @@ from pathlib import Path
 # ==========================================
 st.set_page_config(page_title="Dashboard BI - Kedai Ajib", layout="wide")
 
-# Palet warna hangat mengikuti spanduk (bukan hitam)
-C_BG_TOP = "#8C3412"       # Cokelat terakota hangat (dasar spanduk)
-C_BG_BOT = "#B5481A"       # Oranye bara lembut
-C_CARD = "#FFF7EC"         # Krem terang (kotak informasi spanduk)
-C_CARD_ALT = "#FDEBD6"     # Krem lebih pekat
-C_TEXT_DARK = "#3D1A0B"    # Cokelat tua untuk teks di kartu terang
-C_TEXT_LIGHT = "#FFF8F0"   # Krem terang untuk teks di background
-C_PRIMARY = "#E06319"      # Oranye tombol pesan antar
-C_GOLD = "#F2B233"         # Kuning keemasan aksen
-C_BORDER = "#D98B4E"       # Border hangat
+C_BG_TOP = "#8C3412"
+C_BG_BOT = "#B5481A"
+C_CARD = "#FFF7EC"
+C_CARD_ALT = "#FDEBD6"
+C_TEXT_DARK = "#3D1A0B"
+C_TEXT_LIGHT = "#FFF8F0"
+C_PRIMARY = "#E06319"
+C_GOLD = "#F2B233"
+C_BORDER = "#D98B4E"
 
 BASE_DIR = Path(__file__).parent
 
 st.markdown(f"""
 <style>
-    /* Background polosan hangat seperti spanduk, bukan hitam */
+    /* Background polosan hangat seperti spanduk */
     .stApp {{
         background: linear-gradient(135deg, {C_BG_TOP} 0%, #9E3D16 48%, {C_BG_BOT} 100%);
         color: {C_TEXT_LIGHT};
+    }}
+
+    /* Hilangkan bar atas gelap bawaan Streamlit */
+    header[data-testid="stHeader"],
+    [data-testid="stAppHeader"],
+    [data-testid="stToolbar"] {{
+        background: transparent !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+    }}
+    [data-testid="stToolbar"] * {{
+        color: {C_TEXT_LIGHT} !important;
+        fill: {C_TEXT_LIGHT} !important;
+    }}
+    [data-testid="stDecoration"] {{
+        background-image: none !important;
+        background-color: transparent !important;
     }}
 
     h1, h2, h3, h4 {{ color: {C_TEXT_LIGHT} !important; }}
@@ -66,13 +82,12 @@ st.markdown(f"""
         margin-top: 8px;
     }}
 
-    /* Kartu KPI interaktif */
+    /* Kartu KPI interaktif tanpa garis pinggir oranye */
     div.stButton > button {{
         width: 100%;
         background-color: {C_CARD};
         color: {C_TEXT_DARK} !important;
-        border: 2px solid {C_BORDER};
-        border-left: 6px solid {C_PRIMARY};
+        border: 1.5px solid #E7C9AA;
         border-radius: 12px;
         padding: 14px 16px;
         text-align: left;
@@ -80,7 +95,7 @@ st.markdown(f"""
         font-size: 0.95rem;
         font-weight: 600;
         min-height: 92px;
-        box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        box-shadow: 0 3px 10px rgba(0,0,0,0.12);
         transition: all 0.15s ease;
     }}
     div.stButton > button p {{
@@ -92,29 +107,27 @@ st.markdown(f"""
         transform: translateY(-1px);
     }}
 
-    /* Tombol aktif (dipilih) */
+    /* Tombol aktif (dipilih) tanpa pinggiran aneh */
     div.stButton > button[kind="primary"],
     div.stButton > button[data-testid="stBaseButton-primary"] {{
         background: linear-gradient(135deg, {C_PRIMARY} 0%, #B84718 100%) !important;
         color: #FFFFFF !important;
         border: 2px solid {C_GOLD} !important;
-        border-left: 6px solid #FFE08A !important;
+        border-radius: 12px !important;
     }}
     div.stButton > button[kind="primary"] p,
     div.stButton > button[data-testid="stBaseButton-primary"] p {{
         color: #FFFFFF !important;
     }}
 
-    /* Panel Insight khusus di sisi kanan */
+    /* Panel Insight di sisi kanan */
     .insight-panel {{
         background: {C_CARD};
         color: {C_TEXT_DARK};
-        border: 3px solid {C_GOLD};
-        border-radius: 16px;
+        border: 2px solid #E7C9AA;
+        border-radius: 14px;
         padding: 20px 22px;
-        box-shadow: 0 6px 22px rgba(0,0,0,0.28);
-        position: sticky;
-        top: 20px;
+        box-shadow: 0 6px 22px rgba(0,0,0,0.25);
     }}
     .insight-badge {{
         display: inline-block;
@@ -142,8 +155,8 @@ st.markdown(f"""
     }}
     .insight-rekomendasi {{
         background: #FDEBD6;
-        border-left: 5px solid {C_PRIMARY};
-        border-radius: 8px;
+        border: 1px solid #E7C9AA;
+        border-radius: 10px;
         padding: 10px 12px;
         font-size: 0.90rem;
         color: #4A1D0A;
@@ -155,11 +168,11 @@ st.markdown(f"""
         font-style: italic;
     }}
 
-    /* Note Box */
+    /* Note Box tanpa garis kiri oranye */
     .note-box {{
         background: rgba(255, 247, 236, 0.92);
-        border-left: 5px solid {C_PRIMARY};
-        border-radius: 8px;
+        border: 1px solid #E7C9AA;
+        border-radius: 10px;
         padding: 10px 14px;
         color: {C_TEXT_DARK};
         font-size: 0.87rem;
@@ -187,7 +200,6 @@ st.markdown(f"""
         color: #FFFFFF !important;
     }}
 
-    /* Selectbox label */
     .stSelectbox label {{
         color: {C_TEXT_LIGHT} !important;
         font-weight: 600;
@@ -243,7 +255,7 @@ def kartu_klik(label, nilai, state_key, btn_key, current_state):
 def panel_insight(judul, isi, rekomendasi, catatan_tambahan=""):
     st.markdown(f"""
     <div class="insight-panel">
-        <div class="insight-badge">💡 Panel Insight</div>
+        <div class="insight-badge">Panel Insight</div>
         <div class="insight-judul">{judul}</div>
         <div class="insight-isi">{isi}</div>
         <div class="insight-rekomendasi"><b>Rekomendasi:</b> {rekomendasi}</div>
@@ -310,7 +322,6 @@ def load_data():
 
 data_omzet, data_belanja = load_data()
 
-# Default pilihan insight terpisah per tab
 if "omzet_insight" not in st.session_state:
     st.session_state["omzet_insight"] = "omzet_total"
 if "belanja_insight" not in st.session_state:
@@ -319,7 +330,8 @@ if "belanja_insight" not in st.session_state:
 urutan_bulan = ["Juli", "Agustus", "September", "Oktober", "November", "Desember"]
 urutan_hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
 
-tab1, tab2 = st.tabs(["📈 Analisis Omzet (Juli–Desember)", "🛒 Analisis Belanja (April)"])
+# Tab tanpa icon/emoji
+tab1, tab2 = st.tabs(["Analisis Omzet (Juli–Desember)", "Analisis Belanja (April)"])
 
 # ==========================================
 # TAB 1: OMZET
@@ -415,7 +427,7 @@ with tab1:
             st.plotly_chart(style_plotly(fig2), use_container_width=True)
 
         st.button(
-            "💡 Lihat Insight Tren Bulanan",
+            "Lihat Insight Tren Bulanan",
             key="btn_omzet_tren",
             use_container_width=True,
             type="primary" if st.session_state["omzet_insight"] == "omzet_tren" else "secondary",
@@ -440,7 +452,7 @@ with tab1:
         b_h1, b_h2 = st.columns(2)
         with b_h1:
             st.button(
-                "💡 Insight Hari Paling Ramai",
+                "Insight Hari Paling Ramai",
                 key="btn_omzet_hari",
                 use_container_width=True,
                 type="primary" if st.session_state["omzet_insight"] == "omzet_hari" else "secondary",
@@ -448,7 +460,7 @@ with tab1:
             )
         with b_h2:
             st.button(
-                "💡 Insight Pergeseran QRIS",
+                "Insight Pergeseran QRIS",
                 key="btn_omzet_qris_tren",
                 use_container_width=True,
                 type="primary" if st.session_state["omzet_insight"] == "omzet_qris_tren" else "secondary",
@@ -463,7 +475,6 @@ with tab1:
             detail[col] = detail[col].map(format_angka)
         st.dataframe(detail, hide_index=True, use_container_width=True)
 
-    # PANEL INSIGHT KHUSUS KANAN (OMZET)
     with col_ins:
         pilihan = st.session_state["omzet_insight"]
         if pilihan == "omzet_total":
@@ -604,7 +615,7 @@ with tab2:
         b1, b2, b3 = st.columns(3)
         with b1:
             st.button(
-                "💡 Insight Top Item",
+                "Insight Top Item",
                 key="btn_belanja_top",
                 use_container_width=True,
                 type="primary" if st.session_state["belanja_insight"] == "belanja_top" else "secondary",
@@ -612,7 +623,7 @@ with tab2:
             )
         with b2:
             st.button(
-                "💡 Insight Frekuensi Beli",
+                "Insight Frekuensi Beli",
                 key="btn_belanja_frek",
                 use_container_width=True,
                 type="primary" if st.session_state["belanja_insight"] == "belanja_frekuensi" else "secondary",
@@ -620,7 +631,7 @@ with tab2:
             )
         with b3:
             st.button(
-                "💡 Insight Non-Operasional",
+                "Insight Non-Operasional",
                 key="btn_belanja_nonop_detail",
                 use_container_width=True,
                 type="primary" if st.session_state["belanja_insight"] == "belanja_nonop_detail" else "secondary",
@@ -644,7 +655,6 @@ with tab2:
         detailb["Nominal (Rp)"] = detailb["Nominal (Rp)"].map(format_angka)
         st.dataframe(detailb, hide_index=True, use_container_width=True)
 
-    # PANEL INSIGHT KHUSUS KANAN (BELANJA)
     with col_ins:
         pilihan = st.session_state["belanja_insight"]
         if pilihan == "belanja_total":
